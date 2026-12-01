@@ -276,7 +276,7 @@
         span.className = 'floating-item';
         span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
         span.style.left = Math.random() * 100 + 'vw';
-        span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+span.style.animationDuration = (Math.random() * 6 + 6) + 's';
 span.style.animationDelay = (Math.random() * 5) + 's';
 span.style.fontSize = (Math.random() * 16 + 14) + 'px';
 bgContainer.appendChild(span);
@@ -316,7 +316,7 @@ confetti({ particleCount: 60, spread: 60 });
 setTimeout(() => goToLevel(3), 500);
 }
 }
-let quizStep = 1;
+    let quizStep = 1;
 function nextQuiz(choice) {
 let fb = document.getElementById('quizFeedback');
 if (quizStep === 1) {
@@ -388,3 +388,4 @@ confetti({ particleCount: 120, spread: 90, origin: { y: 0.7 } });
 }
 typeWriter();
 }
+        
