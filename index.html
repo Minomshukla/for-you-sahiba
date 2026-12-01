@@ -86,18 +86,9 @@
             max-width: 420px;
             width: 100%;
             border: 1.5px solid rgba(255, 255, 255, 0.28);
-            animation: fadeIn 0.5s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .hidden { display: none !important; }
-        h2 {
-            margin-top: 0;
-            font-size: 26px;
-            text-shadow: 0 2px 12px rgba(255, 64, 129, 0.6);
-        }
+        h2 { margin-top: 0; font-size: 26px; text-shadow: 0 2px 12px rgba(255, 64, 129, 0.6); }
         p { color: #f3e5f5; line-height: 1.6; font-size: 16px; }
         button {
             background: linear-gradient(45deg, #ff4081, #ff9100);
@@ -109,10 +100,8 @@
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(255, 64, 129, 0.45);
-            transition: transform 0.15s;
             margin-top: 10px;
         }
-        button:active { transform: scale(0.94); }
         .pass-input {
             width: 160px;
             padding: 12px;
@@ -127,19 +116,8 @@
             outline: none;
             margin: 12px 0;
         }
-        input[type=range] {
-            width: 95%;
-            margin: 22px 0;
-            accent-color: #ff4081;
-            height: 12px;
-            cursor: pointer;
-        }
-        .meter-num {
-            font-size: 46px;
-            font-weight: 900;
-            color: #ffd54f;
-            text-shadow: 0 0 18px rgba(255, 213, 79, 0.8);
-        }
+        input[type=range] { width: 95%; margin: 22px 0; accent-color: #ff4081; height: 12px; cursor: pointer; }
+        .meter-num { font-size: 46px; font-weight: 900; color: #ffd54f; text-shadow: 0 0 18px rgba(255, 213, 79, 0.8); }
         .quiz-opt {
             display: block;
             width: 100%;
@@ -151,7 +129,6 @@
             border-radius: 16px;
             font-size: 15px;
         }
-        .quiz-opt:hover { background: rgba(255, 64, 129, 0.4); }
         .scratch-box {
             position: relative;
             width: 280px;
@@ -166,19 +143,8 @@
             justify-content: center;
             padding: 15px;
         }
-        .scratch-secret {
-            font-size: 18px;
-            font-weight: bold;
-            color: #ffd54f;
-            z-index: 1;
-        }
-        #scratchCanvas {
-            position: absolute;
-            top: 0; left: 0;
-            z-index: 2;
-            cursor: crosshair;
-            touch-action: none;
-        }
+        .scratch-secret { font-size: 18px; font-weight: bold; color: #ffd54f; z-index: 1; }
+        #scratchCanvas { position: absolute; top: 0; left: 0; z-index: 2; cursor: crosshair; touch-action: none; }
         .letter-box {
             background: rgba(0, 0, 0, 0.35);
             padding: 20px;
@@ -199,11 +165,6 @@
             border: 2.5px dashed #1a0526;
             box-shadow: 0 10px 25px rgba(255, 213, 79, 0.45);
             margin-top: 15px;
-            animation: popIn 0.6s ease;
-        }
-        @keyframes popIn {
-            0% { transform: scale(0.7); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
         }
         .coupon h3 { margin: 0 0 6px 0; font-size: 21px; }
         .coupon p { color: #1a0526; margin: 4px 0; font-size: 14.5px; font-weight: 700; }
@@ -222,9 +183,9 @@
     <div id="level1">
         <h2>🔐 Locked for Sahiba</h2>
         <p>Ye surprise sirf ek khas insaan ke liye hai. Unlock karne ke liye humara <b>Magic Number</b> dalo:</p>
-        <input type="number" id="passInput" class="pass-input" placeholder="***">
+        <input type="text" id="passInput" class="pass-input" placeholder="100">
         <p id="passHint" style="font-size:13px; color:#ffd54f;">Hint: Humari aaj ki Snapchat Streak 🔥</p>
-        <button onclick="checkPass()">Unlock Surprise ✨</button>
+        <button id="unlockBtn" onclick="checkPass()">Unlock Surprise ✨</button>
     </div>
 
     <div id="level2" class="hidden">
@@ -239,9 +200,9 @@
         <h2 id="quizHeader">🤔 Quick Check (1/2)</h2>
         <p id="quizQuestion">In 100 dino mein sabse best part kya raha?</p>
         <div id="quizOptions">
-            <button class="quiz-opt" onclick="nextQuiz(0)">Tumhari cute snaps dekhna 😍</button>
-            <button class="quiz-opt" onclick="nextQuiz(1)">Humari late night baatein 🌙</button>
-            <button class="quiz-opt" onclick="nextQuiz(2)">Dono! Har ek din special tha ✨</button>
+            <button class="quiz-opt" onclick="nextQuiz()">Tumhari cute snaps dekhna 😍</button>
+            <button class="quiz-opt" onclick="nextQuiz()">Humari late night baatein 🌙</button>
+            <button class="quiz-opt" onclick="nextQuiz()">Dono! Har ek din special tha ✨</button>
         </div>
         <p id="quizFeedback" style="color:#ffd54f; font-weight:bold; min-height:24px;"></p>
     </div>
@@ -259,7 +220,6 @@
     <div id="level5" class="hidden">
         <h2>🎉 Happy 100 Streak, Sahiba!</h2>
         <div class="letter-box" id="typewriterText"></div>
-        
         <div id="vipCoupon" class="coupon hidden">
             <h3>🥟 VIP MOMOS PASS 🥟</h3>
             <p>1 Special Steamed / Fried / Tandoori Momos Date</p>
@@ -271,38 +231,40 @@
 <script>
     const bgContainer = document.getElementById('bgHearts');
     const emojis = ['✨', '💖', '🔥', '🥟', '❤️', '🌸'];
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 20; i++) {
         let span = document.createElement('span');
         span.className = 'floating-item';
         span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
         span.style.left = Math.random() * 100 + 'vw';
-span.style.animationDuration = (Math.random() * 6 + 6) + 's';
-span.style.animationDelay = (Math.random() * 5) + 's';
-span.style.fontSize = (Math.random() * 16 + 14) + 'px';
-bgContainer.appendChild(span);
-}
-const levelNames = [
-"",
-"Level 1 of 5 • Secret Vault",
-"Level 2 of 5 • Streak Power",
-"Level 3 of 5 • Memory Check",
-"Level 4 of 5 • Magic Scratch",
-"Level 5 of 5 • Grand Finale 🎉"
-];
-function goToLevel(lvl) {
-for (let i = 1; i <= 5; i++) {
-document.getElementById('level' + i).classList.add('hidden');
-}
-document.getElementById('level' + lvl).classList.remove('hidden');
-document.getElementById('levelTitle').innerText = levelNames[lvl];
-document.getElementById('progressFill').style.width = (lvl * 20) + '%';
+        span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        span.style.fontSize = (Math.random() * 16 + 14) + 'px';
+        bgContainer.appendChild(span);
+    }
+
+    const levelNames = [
+        "",
+        "Level 1 of 5 • Secret Vault",
+        "Level 2 of 5 • Streak Power",
+        "Level 3 of 5 • Memory Check",
+        "Level 4 of 5 • Magic Scratch",
+        "Level 5 of 5 • Grand Finale 🎉"
+    ];
+
+    function goToLevel(lvl) {
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById('level' + i).classList.add('hidden');
+        }
+        document.getElementById('level' + lvl).classList.remove('hidden');
+        document.getElementById('levelTitle').innerText = levelNames[lvl];
+        document.getElementById('progressFill').style.width = (lvl * 20) + '%';
 if (lvl === 4) initScratchCard();
 if (lvl === 5) startFinale();
 }
 function checkPass() {
 let val = document.getElementById('passInput').value.trim();
 if (val === "100") {
-confetti({ particleCount: 50, spread: 50 });
+if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 50 });
 goToLevel(2);
 } else {
 document.getElementById('passHint').innerText = "❌ Galat code! Hint: '100' likho 😉";
@@ -312,12 +274,12 @@ function updateMeter() {
 let val = document.getElementById("streakSlider").value;
 document.getElementById("meterVal").innerText = val + " 🔥";
 if (val == 100) {
-confetti({ particleCount: 60, spread: 60 });
+if (typeof confetti === 'function') confetti({ particleCount: 60, spread: 60 });
 setTimeout(() => goToLevel(3), 500);
 }
 }
-    let quizStep = 1;
-function nextQuiz(choice) {
+let quizStep = 1;
+function nextQuiz() {
 let fb = document.getElementById('quizFeedback');
 if (quizStep === 1) {
 fb.innerText = "Sahi jawab! Meri favorite bhi wahi hai ❤️";
@@ -327,10 +289,10 @@ fb.innerText = "";
 document.getElementById('quizHeader').innerText = "🤔 Quick Check (2/2)";
 document.getElementById('quizQuestion').innerText = "Ab aage ka kya plan hai?";
 document.getElementById('quizOptions').innerHTML = 'Streak ko 1000+ le jana 🚀Sath mein dher saare momos khana 🥟Lifetime tak sath rehna 💖';
-}, 900);
+}, 800);
 } else {
 fb.innerText = "Deal done! Chalo ab apna card scratch karo 🎁";
-setTimeout(() => goToLevel(4), 900);
+setTimeout(() => goToLevel(4), 800);
 }
 }
 function initScratchCard() {
@@ -349,11 +311,11 @@ ctx.beginPath();
 ctx.arc(x, y, 22, 0, Math.PI * 2);
 ctx.fill();
 scratchCount++;
-if (scratchCount > 35) {
+if (scratchCount > 30) {
 document.getElementById('afterScratchBtn').classList.remove('hidden');
 }
 }
-canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mousedown', () => isDrawing = true);
 canvas.addEventListener('mouseup', () => isDrawing = false);
 canvas.addEventListener('mousemove', (e) => {
 if (!isDrawing) return;
@@ -371,7 +333,7 @@ scratch(touch.clientX - rect.left, touch.clientY - rect.top);
 });
 }
 function startFinale() {
-confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
 const message = "Dear Sahiba,\n\n100 snaps toh bas ek number hai, par sach kahun toh in 100 dino mein tumne meri life ko bohot khubsurat bana diya hai. Har roz tumhari ek snap aur tumhari smile mera pura din bana deti hai.\n\nThank you har pal ko itna special banane ke liye. Aur ab 100 streak ki celebration toh banti hai! ❤️🥟";
 let i = 0;
 const target = document.getElementById('typewriterText');
@@ -383,9 +345,8 @@ i++;
 setTimeout(typeWriter, 38);
 } else {
 document.getElementById('vipCoupon').classList.remove('hidden');
-confetti({ particleCount: 120, spread: 90, origin: { y: 0.7 } });
+if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90, origin: { y: 0.7 } });
 }
 }
 typeWriter();
 }
-        
