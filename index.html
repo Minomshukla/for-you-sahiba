@@ -1,353 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>🔥 100 Days of Us - For Sahiba</title>
-    <script src="https://jsdelivr.net"></script>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            overflow-x: hidden;
-            user-select: none;
-            color: #fff;
-            background: linear-gradient(-45deg, #0f051d, #2b0944, #6a11cb, #b91d73);
-            background-size: 400% 400%;
-            animation: gradientBG 14s ease infinite;
-            padding: 15px;
-        }
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .bg-hearts {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .floating-item {
-            position: absolute;
-            bottom: -50px;
-            opacity: 0.6;
-            animation: floatUp linear infinite;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
-            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-        }
-        .progress-wrap {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 420px;
-            margin-bottom: 16px;
-        }
-        .level-tag {
-            font-size: 13px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #ffd54f;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 20%;
-            background: linear-gradient(90deg, #ff4081, #ffd54f);
-            transition: width 0.5s ease;
-        }
-        .card {
-            position: relative;
-            z-index: 5;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            padding: 34px 24px;
-            border-radius: 30px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.18);
-            max-width: 420px;
-            width: 100%;
-            border: 1.5px solid rgba(255, 255, 255, 0.28);
-        }
-        .hidden { display: none !important; }
-        h2 { margin-top: 0; font-size: 26px; text-shadow: 0 2px 12px rgba(255, 64, 129, 0.6); }
-        p { color: #f3e5f5; line-height: 1.6; font-size: 16px; }
-        button {
-            background: linear-gradient(45deg, #ff4081, #ff9100);
-            color: #fff;
-            border: none;
-            padding: 14px 28px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(255, 64, 129, 0.45);
-            margin-top: 10px;
-        }
-        .pass-input {
-            width: 160px;
-            padding: 12px;
-            font-size: 24px;
-            text-align: center;
-            border-radius: 15px;
-            border: 2px solid #ffd54f;
-            background: rgba(0,0,0,0.35);
-            color: #fff;
-            font-weight: bold;
-            letter-spacing: 5px;
-            outline: none;
-            margin: 12px 0;
-        }
-        input[type=range] { width: 95%; margin: 22px 0; accent-color: #ff4081; height: 12px; cursor: pointer; }
-        .meter-num { font-size: 46px; font-weight: 900; color: #ffd54f; text-shadow: 0 0 18px rgba(255, 213, 79, 0.8); }
-        .quiz-opt {
-            display: block;
-            width: 100%;
-            background: rgba(255,255,255,0.14);
-            border: 1px solid rgba(255,255,255,0.3);
-            box-shadow: none;
-            margin: 10px 0;
-            padding: 14px;
-            border-radius: 16px;
-            font-size: 15px;
-        }
-        .scratch-box {
-            position: relative;
-            width: 280px;
-            height: 160px;
-            margin: 20px auto;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 2px dashed #ffd54f;
-            background: rgba(0,0,0,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-        }
-        .scratch-secret { font-size: 18px; font-weight: bold; color: #ffd54f; z-index: 1; }
-        #scratchCanvas { position: absolute; top: 0; left: 0; z-index: 2; cursor: crosshair; touch-action: none; }
-        .letter-box {
-            background: rgba(0, 0, 0, 0.35);
-            padding: 20px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.2);
-            text-align: left;
-            font-size: 15.5px;
-            line-height: 1.7;
-            min-height: 180px;
-            margin-bottom: 20px;
-            color: #fff;
-        }
-        .coupon {
-            background: linear-gradient(135deg, #ffd54f, #ff9100);
-            color: #1a0526;
-            padding: 18px;
-            border-radius: 20px;
-            border: 2.5px dashed #1a0526;
-            box-shadow: 0 10px 25px rgba(255, 213, 79, 0.45);
-            margin-top: 15px;
-        }
-        .coupon h3 { margin: 0 0 6px 0; font-size: 21px; }
-        .coupon p { color: #1a0526; margin: 4px 0; font-size: 14.5px; font-weight: 700; }
-    </style>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-
+scale=1.0, user-scalable=no">
+ <title> 100 Days of Us - For Sahiba</title>
+ <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/
+confetti.browser.min.js"></script>
+ <style>
+ * { box-sizing: border-box; }
+ body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ margin: 0;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+ text-align: center;
+ overflow-x: hidden;
+ user-select: none;
+ color: #fff;
+ background: linear-gradient(-45deg, #0f051d, #2b0944, #6a11cb, #b91d73);
+ background-size: 400% 400%;
+ animation: gradientBG 14s ease infinite;
+ padding: 15px;
+ }
+ @keyframes gradientBG {
+ 0% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+ 100% { background-position: 0% 50%; }
+ }
+ .bg-hearts {
+ position: fixed;
+ top: 0; left: 0; width: 100%; height: 100%;
+ pointer-events: none;
+ z-index: 0;
+ overflow: hidden;
+ }
+ .floating-item {
+ position: absolute;
+ bottom: -50px;
+ opacity: 0.6;
+ animation: floatUp linear infinite;
+ }
+ @keyframes floatUp {
+ 0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+ 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+ }
+ .progress-wrap {
+ position: relative;
+ z-index: 2;
+ width: 100%; max-width: 420px;
+ margin-bottom: 16px;
+ }
+ .level-tag {
+ font-size: 13px;
+ letter-spacing: 1.5px;
+ text-transform: uppercase;
+ color: #ffd54f;
+ font-weight: bold;
+ margin-bottom: 6px;
+ }
+ .progress-bar {
+ width: 100%;
+ height: 8px;
+ background: rgba(255,255,255,0.15);
+ border-radius: 10px;
+ overflow: hidden;
+ }
+ .progress-fill {
+ height: 100%;
+ width: 20%;
+ background: linear-gradient(90deg, #ff4081, #ffd54f);
+ transition: width 0.5s ease;
+ }
+ .card {
+ position: relative;
+ z-index: 5;
+ background: rgba(255, 255, 255, 0.12);
+ backdrop-filter: blur(18px);
+ -webkit-backdrop-filter: blur(18px);
+ padding: 34px 24px;
+ border-radius: 30px;
+ box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 255, 
+255, 0.18);
+ max-width: 420px;
+ width: 100%;
+ border: 1.5px solid rgba(255, 255, 255, 0.28);
+ }
+ .hidden { display: none !important; }
+ h2 { margin-top: 0; font-size: 26px; text-shadow: 0 2px 12px rgba(255, 64, 129, 
+0.6); }
+ p { color: #f3e5f5; line-height: 1.6; font-size: 16px; }
+ button {
+ background: linear-gradient(45deg, #ff4081, #ff9100);
+ color: #fff;
+ border: none;
+ padding: 14px 28px;
+ font-size: 16px;
+ font-weight: bold;
+ border-radius: 50px;
+ cursor: pointer;
+ box-shadow: 0 6px 20px rgba(255, 64, 129, 0.45);
+ margin-top: 10px;
+ }
+ .pass-input {
+ width: 160px;
+ padding: 12px;
+ font-size: 24px;
+ text-align: center;
+ border-radius: 15px; border: 2px solid #ffd54f;
+ background: rgba(0,0,0,0.35);
+ color: #fff;
+ font-weight: bold;
+ letter-spacing: 5px;
+ outline: none;
+ margin: 12px 0;
+ }
+ input[type=range] { width: 95%; margin: 22px 0; accent-color: #ff4081; height: 
+12px; cursor: pointer; }
+ .meter-num { font-size: 46px; font-weight: 900; color: #ffd54f; text-shadow: 0 0 
+18px rgba(255, 213, 79, 0.8); }
+ .quiz-opt {
+ display: block;
+ width: 100%;
+ background: rgba(255,255,255,0.14);
+ border: 1px solid rgba(255,255,255,0.3);
+ box-shadow: none;
+ margin: 10px 0;
+ padding: 14px;
+ border-radius: 16px;
+ font-size: 15px;
+ }
+ .scratch-box {
+ position: relative;
+ width: 280px;
+ height: 160px;
+ margin: 20px auto;
+ border-radius: 20px;
+ overflow: hidden;
+ border: 2px dashed #ffd54f;
+ background: rgba(0,0,0,0.4);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 15px;
+ }
+ .scratch-secret { font-size: 18px; font-weight: bold; color: #ffd54f; z-index: 
+1; }
+ #scratchCanvas { position: absolute; top: 0; left: 0; z-index: 2; cursor: 
+crosshair; touch-action: none; }
+ .letter-box {
+ background: rgba(0, 0, 0, 0.35);
+ padding: 20px;
+ border-radius: 20px;
+ border: 1px solid rgba(255,255,255,0.2);
+ text-align: left;
+ font-size: 15.5px;
+ line-height: 1.7;
+ min-height: 180px;
+ margin-bottom: 20px;
+ color: #fff;
+ }
+ .coupon {
+ background: linear-gradient(135deg, #ffd54f, #ff9100);
+ color: #1a0526;
+ padding: 18px;
+ border-radius: 20px;
+ border: 2.5px dashed #1a0526;
+ box-shadow: 0 10px 25px rgba(255, 213, 79, 0.45); margin-top: 15px;
+ }
+ .coupon h3 { margin: 0 0 6px 0; font-size: 21px; }
+ .coupon p { color: #1a0526; margin: 4px 0; font-size: 14.5px; font-weight: 700; }
+ </style>
 </head>
 <body>
-
 <div class="bg-hearts" id="bgHearts"></div>
-
 <div class="progress-wrap">
-    <div class="level-tag" id="levelTitle">Level 1 of 5 • Secret Vault</div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="level-tag" id="levelTitle">Level 1 of 5 • Secret Vault</div>
+ <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 </div>
-
 <div class="card">
-    <div id="level1">
-        <h2>🔐 Locked for Sahiba</h2>
-        <p>Ye surprise sirf ek khas insaan ke liye hai. Unlock karne ke liye humara <b>Magic Number</b> dalo:</p>
-        <input type="text" id="passInput" class="pass-input" placeholder="100">
-        <p id="passHint" style="font-size:13px; color:#ffd54f;">Hint: Humari aaj ki Snapchat Streak 🔥</p>
-        <button type="button" id="unlockBtn" onclick="checkPass()">Unlock Surprise ✨</button>
-    </div>
-
-    <div id="level2" class="hidden">
-        <h2>🔥 Charge the Streak!</h2>
-        <p>Slider ko drag karke humari energy ko <b>100%</b> tak le jao:</p>
-        <div class="meter-num" id="meterVal">0 🔥</div>
-        <input type="range" id="streakSlider" min="0" max="100" value="0" oninput="updateMeter()">
-        <p id="sliderHint" style="font-size:14px; color:#ffd54f;">Right side kheecho 👉</p>
-    </div>
-
-    <div id="level3" class="hidden">
-        <h2 id="quizHeader">🤔 Quick Check (1/2)</h2>
-        <p id="quizQuestion">In 100 dino mein sabse best part kya raha?</p>
-        <div id="quizOptions">
-            <button type="button" class="quiz-opt" onclick="nextQuiz()">Tumhari cute snaps dekhna 😍</button>
-            <button type="button" class="quiz-opt" onclick="nextQuiz()">Humari late night baatein 🌙</button>
-            <button type="button" class="quiz-opt" onclick="nextQuiz()">Dono! Har ek din special tha ✨</button>
-        </div>
-        <p id="quizFeedback" style="color:#ffd54f; font-weight:bold; min-height:24px;"></p>
-    </div>
-
-    <div id="level4" class="hidden">
-        <h2>🎁 Scratch to Reveal!</h2>
-        <p>Apni ungli se golden card ko scratch karo 👇</p>
-        <div class="scratch-box">
-            <div class="scratch-secret">"Tum meri har roz ki sabse pyari aadat ban gayi ho, Sahiba! ❤️"</div>
-            <canvas id="scratchCanvas" width="280" height="160"></canvas>
-        </div>
-        <button type="button" id="afterScratchBtn" class="hidden" onclick="goToLevel(5)">Final Surprise Kholo 💌</button>
-    </div>
-
-    <div id="level5" class="hidden">
-        <h2>🎉 Happy 100 Streak, Sahiba!</h2>
-        <div class="letter-box" id="typewriterText"></div>
-        <div id="vipCoupon" class="coupon hidden">
-            <h3>🥟 VIP MOMOS PASS 🥟</h3>
-            <p>1 Special Steamed / Fried / Tandoori Momos Date</p>
-            <p style="font-size:12.5px;">Valid: Anytime • Screenshot lekar abhi claim karo! 📸</p>
-        </div>
-    </div>
+ <div id="level1">
+ <h2> Locked for Sahiba</h2>
+ <p>Ye surprise sirf ek khas insaan ke liye hai. Unlock karne ke liye humara 
+<b>Magic Number</b> dalo:</p>
+ <input type="text" id="passInput" class="pass-input" placeholder="100">
+ <p id="passHint" style="font-size:13px; color:#ffd54f;">Hint: Humari aaj ki 
+Snapchat Streak </p>
+ <button type="button" onclick="checkPass()">Unlock Surprise </button>
+ </div>
+ <div id="level2" class="hidden">
+ <h2> Charge the Streak!</h2>
+ <p>Slider ko drag karke humari energy ko <b>100%</b> tak le jao:</p>
+ <div class="meter-num" id="meterVal">0 </div>
+ <input type="range" id="streakSlider" min="0" max="100" value="0" 
+oninput="updateMeter()">
+ <p id="sliderHint" style="font-size:14px; color:#ffd54f;">Right side kheecho </
+p>
+ </div>
+ <div id="level3" class="hidden">
+ <h2 id="quizHeader"> Quick Check (1/2)</h2>
+ <p id="quizQuestion">In 100 dino mein sabse best part kya raha?</p>
+ <div id="quizOptions">
+ <button type="button" class="quiz-opt" onclick="nextQuiz()">Tumhari cute snaps 
+dekhna </button>
+ <button type="button" class="quiz-opt" onclick="nextQuiz()">Humari late night 
+baatein </button>
+ <button type="button" class="quiz-opt" onclick="nextQuiz()">Dono! Har ek din 
+special tha </button>
+ </div>
+ <p id="quizFeedback" style="color:#ffd54f; font-weight:bold; min-height:24px;"></
+p>
+ </div>
+ <div id="level4" class="hidden">
+ <h2> Scratch to Reveal!</h2>
+ <p>Apni ungli se golden card ko scratch karo </p>
+ <div class="scratch-box">
+ <div class="scratch-secret">"Tum meri har roz ki sabse pyari aadat ban gayi 
+ho, Sahiba! "</div>
+ <canvas id="scratchCanvas" width="280" height="160"></canvas>
+ </div>
+ <button type="button" id="afterScratchBtn" class="hidden" onclick="goToLevel(5)">Final Surprise Kholo </button>
+ </div>
+ <div id="level5" class="hidden">
+ <h2> Happy 100 Streak, Sahiba!</h2>
+ <div class="letter-box" id="typewriterText"></div>
+ <div id="vipCoupon" class="coupon hidden">
+ <h3> VIP MOMOS PASS </h3>
+ <p>1 Special Steamed / Fried / Tandoori Momos Date</p>
+ <p style="font-size:12.5px;">Valid: Anytime • Screenshot lekar abhi claim 
+karo! </p>
+ </div>
+ </div>
 </div>
-
 <script>
-    const bgContainer = document.getElementById('bgHearts');
-    const emojis = ['✨', '💖', '🔥', '🥟', '❤️', '🌸'];
-    for (let i = 0; i < 20; i++) {
-        let span = document.createElement('span');
-        span.className = 'floating-item';
-        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-        span.style.left = Math.random() * 100 + 'vw';
-        span.style.animationDuration = (Math.random() * 6 + 6) + 's';
-        span.style.animationDelay = (Math.random() * 5) + 's';
-        span.style.fontSize = (Math.random() * 16 + 14) + 'px';
-        bgContainer.appendChild(span);
-    }
-
-    const levelNames = [
-        "",
-        "Level 1 of 5 • Secret Vault",
-        "Level 2 of 5 • Streak Power",
-        "Level 3 of 5 • Memory Check",
-        "Level 4 of 5 • Magic Scratch",
-        "Level 5 of 5 • Grand Finale 🎉"
-    ];
-
-    function goToLevel(lvl) {
-        for (let i = 1; i <= 5; i++) {
-            document.getElementById('level' + i).classList.add('hidden');
-        }
-        document.getElementById('level' + lvl).classList.remove('hidden');
-        document.getElementById('levelTitle').innerText = levelNames[lvl];
-document.getElementById('progressFill').style.width = (lvl * 20) + '%';
-if (lvl === 4) initScratchCard();
-if (lvl === 5) startFinale();
-}
-function checkPass() {
-let val = document.getElementById('passInput').value.trim();
-if (val === "100") {
-if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 50 });
-goToLevel(2);
-} else {
-document.getElementById('passHint').innerText = "❌ Galat code! Hint: '100' likho 😉";
-}
-}
-function updateMeter() {
-let val = document.getElementById("streakSlider").value;
-document.getElementById("meterVal").innerText = val + " 🔥";
-if (val == 100) {
-if (typeof confetti === 'function') confetti({ particleCount: 60, spread: 60 });
-setTimeout(() => goToLevel(3), 500);
-}
-}
-let quizStep = 1;
-function nextQuiz() {
-let fb = document.getElementById('quizFeedback');
-if (quizStep === 1) {
-fb.innerText = "Sahi jawab! Meri favorite bhi wahi hai ❤️";
-setTimeout(() => {
-quizStep = 2;
-fb.innerText = "";
-document.getElementById('quizHeader').innerText = "🤔 Quick Check (2/2)";
-document.getElementById('quizQuestion').innerText = "Ab aage ka kya plan hai?";
-document.getElementById('quizOptions').innerHTML = 'Streak ko 1000+ le jana 🚀Sath mein dher saare momos khana 🥟Lifetime tak sath rehna 💖';
-}, 800);
-} else {
-fb.innerText = "Deal done! Chalo ab apna card scratch karo 🎁";
-setTimeout(() => goToLevel(4), 800);
-}
-}
-    function initScratchCard() {
-const canvas = document.getElementById('scratchCanvas');
-const ctx = canvas.getContext('2d');
-ctx.fillStyle = '#ffd54f';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-ctx.fillStyle = '#1a0526';
-ctx.font = 'bold 18px sans-serif';
-ctx.fillText('✨ Yahan Scratch Karo ✨', 42, 85);
-let isDrawing = false;
-let scratchCount = 0;
-function scratch(x, y) {
-ctx.globalCompositeOperation = 'destination-out';
-ctx.beginPath();
-ctx.arc(x, y, 22, 0, Math.PI * 2);
-ctx.fill();
-scratchCount++;
-if (scratchCount > 30) {
-document.getElementById('afterScratchBtn').classList.remove('hidden');
-}
-}
-canvas.addEventListener('mousedown', () => isDrawing = true);
-canvas.addEventListener('mouseup', () => isDrawing = false);
-canvas.addEventListener('mousemove', (e) => {
-if (!isDrawing) return;
-const rect = canvas.getBoundingClientRect();
-scratch(e.clientX - rect.left, e.clientY - rect.top);
-});
-canvas.addEventListener('touchstart', (e) => { isDrawing = true; e.preventDefault(); });
-canvas.addEventListener('touchend', () => isDrawing = false);
-canvas.addEventListener('touchmove', (e) => {
-if (!isDrawing) return;
-e.preventDefault();
-const rect = canvas.getBoundingClientRect();
-const touch = e.touches[0];
-scratch(touch.clientX - rect.left, touch.clientY - rect.top);
-});
-}
-function startFinale() {
-if (typeof confetti === 'function') confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
-const message = "Dear Sahiba,\n\n100 snaps toh bas ek number hai, par sach kahun toh in 100 dino mein tumne meri life ko bohot khubsurat bana diya hai. Har roz tumhari ek snap aur tumhari smile mera pura din bana deti hai.\n\nThank you har pal ko itna special banane ke liye. Aur ab 100 streak ki celebration toh banti hai! ❤️🥟";
-let i = 0;
-const target = document.getElementById('typewriterText');
-function typeWriter() {
-if (i < message.length) {
-target.innerHTML += message.charAt(i) === '\n' ? '
-' : message.charAt(i);
-i++;
-setTimeout(typeWriter, 38);
-} else {
-document.getElementById('vipCoupon').classList.remove('hidden');
-if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90, origin: { y: 0.7 } });
-}
-}
-typeWriter();
-}
-        
+ const levelNames = [
+ "",
+ "Level 1 of 5 • Secret Vault",
+ "Level 2 of 5 • Streak Power",
+ "Level 3 of 5 • Memory Check",
+ "Level 4 of 5 • Magic Scratch",
+ "Level 5 of 5 • Grand Finale "
+ ];
+ function goToLevel(lvl) {
+ for (let i = 1; i <= 5; i++) {
+ document.getElementById('level' + i).classList.add('hidden');
+ }
+ document.getElementById('level' + lvl).classList.remove('hidden');
+ document.getElementById('levelTitle').innerText = levelNames[lvl];
+ document.getElementById('progressFill').style.width = (lvl * 20) + '%';
+ if (lvl === 4) initScratchCard();
+ if (lvl === 5) startFinale();
+ }
+ function checkPass() {
+ var val = document.getElementById('passInput').value.trim();
+ if (val === "100") {
+ if (typeof confetti === 'function') { confetti({ particleCount: 50, spread: 
+50 }); }
+ goToLevel(2);
+ } else {
+ document.getElementById('passHint').innerText = " Galat code! Hint: '100' 
+likho ";
+ }
+ }
+ function updateMeter() {
+ var val = document.getElementById("streakSlider").value;
+ document.getElementById("meterVal").innerText = val + " ";
+ if (val == 100) {
+ if (typeof confetti === 'function') { confetti({ particleCount: 60, spread: 
+60 }); }
+ setTimeout(function() { goToLevel(3); }, 500);
+ }
+ }
+ var quizStep = 1;
+ function nextQuiz() { var fb = document.getElementById('quizFeedback');
+ if (quizStep === 1) {
+ fb.innerText = "Sahi jawab! Meri favorite bhi wahi hai ";
+ setTimeout(function() {
+ quizStep = 2;
+ fb.innerText = "";
+ document.getElementById('quizHeader').innerText = " Quick Check (2/2)";
+ document.getElementById('quizQuestion').innerText = "Ab aage ka kya plan 
+hai?";
+ document.getElementById('quizOptions').innerHTML = '<button type="button" 
+class="quiz-opt" onclick="nextQuiz()">Streak ko 1000+ le jana </button><button 
+type="button" class="quiz-opt" onclick="nextQuiz()">Sath mein dher saare momos khana </
+button><button type="button" class="quiz-opt" onclick="nextQuiz()">Lifetime tak sath rehna 
+</button>';
+ }, 800);
+ } else {
+ fb.innerText = "Deal done! Chalo ab apna card scratch karo ";
+ setTimeout(function() { goToLevel(4); }, 800);
+ }
+ }
+ function initScratchCard() {
+ var canvas = document.getElementById('scratchCanvas');
+ var ctx = canvas.getContext('2d');
+ ctx.fillStyle = '#ffd54f';
+ ctx.fillRect(0, 0, canvas.width, canvas.height);
+ ctx.fillStyle = '#1a0526';
+ ctx.font = 'bold 18px sans-serif';
+ ctx.fillText(' Yahan Scratch Karo ', 42, 85);
+ var isDrawing = false;
+ var scratchCount = 0;
+ function scratch(x, y) {
+ ctx.globalCompositeOperation = 'destination-out';
+ ctx.beginPath();
+ ctx.arc(x, y, 22, 0, Math.PI * 2);
+ ctx.fill();
+ scratchCount++;
+ if (scratchCount > 30) {
+ document.getElementById('afterScratchBtn').classList.remove('hidden');
+ }
+ }
+ canvas.addEventListener('mousedown', function() { isDrawing = true; });
+ canvas.addEventListener('mouseup', function() { isDrawing = false; });
+ canvas.addEventListener('mousemove', function(e) {
+ if (!isDrawing) return;
+ var rect = canvas.getBoundingClientRect();
+ scratch(e.clientX - rect.left, e.clientY - rect.top);
+ });
+ canvas.addEventListener('touchstart', function(e) { isDrawing = true; 
+e.preventDefault(); });
+ canvas.addEventListener('touchend', function() { isDrawing = false; });
+ canvas.addEventListener('touchmove', function(e) {
+ if (!isDrawing) return;
+ e.preventDefault();
+ var rect = canvas.getBoundingClientRect();
+ var touch = e.touches.item(0); scratch(touch.clientX - rect.left, touch.clientY - rect.top);
+ });
+ }
+ function startFinale() {
+ if (typeof confetti === 'function') { confetti({ particleCount: 150, spread: 100, 
+origin: { y: 0.6 } }); }
+ var message = "Dear Sahiba,\n\n100 snaps toh bas ek number hai, par sach kahun toh 
+in 100 dino mein tumne meri life ko bohot khubsurat bana diya hai. Har roz tumhari ek snap 
+aur tumhari smile mera pura din bana deti hai.\n\nThank you har pal ko itna special banane 
+ke liye. Aur ab 100 streak ki celebration toh banti hai! ❤️🥟";
+ var i = 0;
+ var target = document.getElementById('typewriterText');
+ function typeWriter() {
+ if (i < message.length) {
+ target.innerHTML += message.charAt(i) === '\n' ? '<br>' : 
+message.charAt(i);
+ i++;
+ setTimeout(typeWriter, 38);
+ } else {
+ document.getElementById('vipCoupon').classList.remove('hidden');
+ if (typeof confetti === 'function') { confetti({ particleCount: 120, 
+spread: 90, origin: { y: 0.7 } }); }
+ }
+ }
+ typeWriter();
+ }
+ var bgContainer = document.getElementById('bgHearts');
+ var emojis = [' ', ' ', ' ', ' ', ' ', ' '];
+ for (var i = 0; i < 20; i++) {
+ var span = document.createElement('span');
+ span.className = 'floating-item';
+ span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+ span.style.left = Math.random() * 100 + 'vw';
+ span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+ span.style.animationDelay = (Math.random() * 5) + 's';
+ span.style.fontSize = (Math.random() * 16 + 14) + 'px';
+ bgContainer.appendChild(span);
+ }
+</script>
+</body>
+</html>
