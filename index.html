@@ -39,7 +39,7 @@
         .floating-item {
             position: absolute;
             bottom: -50px;
-            opacity: 0.55;
+            opacity: 0.6;
             animation: floatUp linear infinite;
         }
         @keyframes floatUp {
@@ -76,8 +76,8 @@
         }
         .card {
             position: relative;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.11);
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             padding: 34px 24px;
@@ -185,7 +185,7 @@
         <p>Ye surprise sirf ek khas insaan ke liye hai. Unlock karne ke liye humara <b>Magic Number</b> dalo:</p>
         <input type="text" id="passInput" class="pass-input" placeholder="100">
         <p id="passHint" style="font-size:13px; color:#ffd54f;">Hint: Humari aaj ki Snapchat Streak 🔥</p>
-        <button id="unlockBtn" onclick="checkPass()">Unlock Surprise ✨</button>
+        <button type="button" id="unlockBtn" onclick="checkPass()">Unlock Surprise ✨</button>
     </div>
 
     <div id="level2" class="hidden">
@@ -200,9 +200,9 @@
         <h2 id="quizHeader">🤔 Quick Check (1/2)</h2>
         <p id="quizQuestion">In 100 dino mein sabse best part kya raha?</p>
         <div id="quizOptions">
-            <button class="quiz-opt" onclick="nextQuiz()">Tumhari cute snaps dekhna 😍</button>
-            <button class="quiz-opt" onclick="nextQuiz()">Humari late night baatein 🌙</button>
-            <button class="quiz-opt" onclick="nextQuiz()">Dono! Har ek din special tha ✨</button>
+            <button type="button" class="quiz-opt" onclick="nextQuiz()">Tumhari cute snaps dekhna 😍</button>
+            <button type="button" class="quiz-opt" onclick="nextQuiz()">Humari late night baatein 🌙</button>
+            <button type="button" class="quiz-opt" onclick="nextQuiz()">Dono! Har ek din special tha ✨</button>
         </div>
         <p id="quizFeedback" style="color:#ffd54f; font-weight:bold; min-height:24px;"></p>
     </div>
@@ -214,7 +214,7 @@
             <div class="scratch-secret">"Tum meri har roz ki sabse pyari aadat ban gayi ho, Sahiba! ❤️"</div>
             <canvas id="scratchCanvas" width="280" height="160"></canvas>
         </div>
-        <button id="afterScratchBtn" class="hidden" onclick="goToLevel(5)">Final Surprise Kholo 💌</button>
+        <button type="button" id="afterScratchBtn" class="hidden" onclick="goToLevel(5)">Final Surprise Kholo 💌</button>
     </div>
 
     <div id="level5" class="hidden">
@@ -257,7 +257,7 @@
         }
         document.getElementById('level' + lvl).classList.remove('hidden');
         document.getElementById('levelTitle').innerText = levelNames[lvl];
-        document.getElementById('progressFill').style.width = (lvl * 20) + '%';
+document.getElementById('progressFill').style.width = (lvl * 20) + '%';
 if (lvl === 4) initScratchCard();
 if (lvl === 5) startFinale();
 }
@@ -295,7 +295,7 @@ fb.innerText = "Deal done! Chalo ab apna card scratch karo 🎁";
 setTimeout(() => goToLevel(4), 800);
 }
 }
-function initScratchCard() {
+    function initScratchCard() {
 const canvas = document.getElementById('scratchCanvas');
 const ctx = canvas.getContext('2d');
 ctx.fillStyle = '#ffd54f';
@@ -315,7 +315,7 @@ if (scratchCount > 30) {
 document.getElementById('afterScratchBtn').classList.remove('hidden');
 }
 }
-    canvas.addEventListener('mousedown', () => isDrawing = true);
+canvas.addEventListener('mousedown', () => isDrawing = true);
 canvas.addEventListener('mouseup', () => isDrawing = false);
 canvas.addEventListener('mousemove', (e) => {
 if (!isDrawing) return;
@@ -350,3 +350,4 @@ if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 90, o
 }
 typeWriter();
 }
+        
