@@ -3,159 +3,264 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔥 100 Streak Special - Sahiba</title>
-    <!-- Confetti Animation Library -->
+    <title>🔥 100 Streak Challenge - Sahiba</title>
     <script src="https://jsdelivr.net"></script>
     <style>
+        * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #FFFC00, #ffe600);
-            color: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
-            text-align: center;
-            overflow: hidden; /* Hearts bahar na niklein */
-        }
-        .card {
-            background-color: #ffffff;
-            padding: 35px 25px;
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            max-width: 380px;
-            width: 85%;
-            border: 3px solid #000;
-            position: relative;
-            z-index: 10;
-        }
-        /* 1. Pulse Animation */
-        .streak-badge {
-            background-color: #000;
-            color: #FFFC00;
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: bold;
-            font-size: 18px;
-            margin-bottom: 20px;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-            100% { transform: scale(1); }
-        }
-        /* 2. Text Fade Animation */
-        #message {
-            font-size: 20px;
-            font-weight: 600;
-            min-height: 90px;
+            height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
-            line-height: 1.5;
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            user-select: none;
+            color: #fff;
+            /* Animated Romantic Gradient Background */
+            background: linear-gradient(-45deg, #1a0b2e, #3b0d54, #7b1fa2, #c2185b);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
         }
-        .fade-out {
-            opacity: 0;
-            transform: translateY(-10px);
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts in Background */
+        .bg-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 22px;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glassmorphism Card */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 32px 24px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.2);
+            max-width: 380px;
+            width: 88%;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+        }
+        .hidden { display: none !important; }
+
+        h2 {
+            margin-top: 0;
+            font-size: 26px;
+            text-shadow: 0 2px 10px rgba(255, 105, 180, 0.6);
+        }
+        p { color: #f3e5f5; line-height: 1.5; }
+
+        /* Stage 1: Glowing Slider */
+        input[type=range] {
+            width: 92%;
+            margin: 22px 0;
+            accent-color: #ff4081;
+            height: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        .meter-num {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 10px 0;
+            color: #ffd54f;
+            text-shadow: 0 0 15px rgba(255, 213, 79, 0.8);
+        }
+
+        /* Stage 2: Runaway Button */
+        .btn-group {
+            margin-top: 25px;
+            height: 115px;
+            position: relative;
         }
         button {
-            background-color: #000000;
-            color: #FFFC00;
+            background: linear-gradient(45deg, #ff4081, #ff9100);
+            color: #fff;
             border: none;
-            padding: 14px 30px;
+            padding: 13px 26px;
             font-size: 16px;
             font-weight: bold;
             border-radius: 50px;
             cursor: pointer;
-            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.5);
+            transition: transform 0.15s;
+        }
+        button:active { transform: scale(0.92); }
+        #noBtn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: none;
+            position: absolute;
+            left: 52%;
+            top: 55px;
             transition: all 0.2s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
-        button:hover {
-            transform: translateY(-2px);
+
+        /* Stage 3: Tap Hearts */
+        .hearts-container {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 20px 0;
+            flex-wrap: wrap;
         }
-        button:active {
-            transform: scale(0.95);
+        .pop-heart {
+            font-size: 38px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            filter: drop-shadow(0 0 8px rgba(255, 64, 129, 0.7));
+            animation: bounce 1.5s infinite;
         }
-        /* 3. Floating Hearts Animation */
-        .heart {
-            position: fixed;
-            bottom: -20px;
-            font-size: 24px;
-            animation: floatUp 4s linear forwards;
-            z-index: 5;
+        .pop-heart:hover { transform: scale(1.25); }
+        .popped {
+            opacity: 0.2;
             pointer-events: none;
+            animation: none;
         }
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        #secretNote {
+            font-size: 17px;
+            font-weight: 500;
+            min-height: 85px;
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 213, 79, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
 <body>
 
+<!-- Background Floating Hearts & Stars -->
+<div class="bg-hearts" id="bgHearts"></div>
+
 <div class="card">
-    <div class="streak-badge">🔥 100 Milestone!</div>
-    <div id="message">Hey Sahiba! Dekho hum kahan tak aa gaye... 👀</div>
-    <button id="nextBtn" onclick="nextMessage()">Tap to Open 💛</button>
+    <!-- STAGE 1: Interactive Slider -->
+    <div id="stage1">
+        <h2>Hey Sahiba! ✨</h2>
+        <p>Surprise unlock karne ke liye streak meter ko <b>100</b> tak kheecho!</p>
+        <div class="meter-num" id="meterVal">0 🔥</div>
+        <input type="range" id="streakSlider" min="0" max="100" value="0" oninput="updateMeter()">
+        <p id="sliderHint" style="font-size:14px; color:#ffd54f;">Slider ko right side drag karo 👉</p>
+    </div>
+
+    <!-- STAGE 2: Fun Prank Question -->
+    <div id="stage2" class="hidden">
+        <h2>Ek Sach Batao... 🤔</h2>
+        <p style="font-size:18px;">100 snaps ho gaye, kya tum mujhse bore ho gayi ho?</p>
+        <div class="btn-group">
+            <button onclick="goToStage3()">Bilkul Nahi! ❤️</button>
+            <button id="noBtn" onmouseover="runAway()" ontouchstart="runAway()">Haan, Thoda 🙄</button>
+        </div>
+    </div>
+
+    <!-- STAGE 3: Pop the Hearts -->
+    <div id="stage3" class="hidden">
+        <h2>🔥 100 Streak Unlocked!</h2>
+        <p style="font-size:14px;">Har dil par tap karke apna message padho 👇</p>
+        <div class="hearts-container">
+            <span class="pop-heart" onclick="popHeart(this, 0)">💛</span>
+            <span class="pop-heart" onclick="popHeart(this, 1)">❤️</span>
+            <span class="pop-heart" onclick="popHeart(this, 2)">💖</span>
+            <span class="pop-heart" onclick="popHeart(this, 3)">🔥</span>
+            <span class="pop-heart" onclick="popHeart(this, 4)">💝</span>
+        </div>
+        <div id="secretNote">Kisi bhi dil par tap karo... ✨</div>
+    </div>
 </div>
 
 <script>
-    // C++ Array Logic
-    let messages = [
-        "100 snaps toh bas ek bahana tha, asli khushi toh har roz tumhara chehra dekhna tha, Sahiba. 💛",
-        "Shuruat bas ek chhoti si snap se hui thi, par aaj tum meri har roz ki sabse pyari aadat ban gayi ho.",
-        "Log streak bachane ke liye snap bhejte hain, aur main sirf tumhari ek smile dekhne ke liye. 😊",
+    // Background mein floating emojis generate karne ka loop
+    const bgContainer = document.getElementById('bgHearts');
+    const emojis = ['✨', '💖', '🔥', '💫', '❤️', '🌸'];
+    for (let i = 0; i < 22; i++) {
+        let span = document.createElement('span');
+        span.className = 'floating-item';
+        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        span.style.fontSize = (Math.random() * 16 + 14) + 'px';
+        bgContainer.appendChild(span);
+    }
+
+    let notes = [
+        "100 snaps toh bas bahana tha, asli khushi toh har roz tumhara chehra dekhna tha, Sahiba. 💛",
+        "Shuruat ek chhoti si snap se hui thi, par aaj tum meri har roz ki sabse pyari aadat ban gayi ho. 😊",
+        "Log streak bachane ke liye snap bhejte hain, aur main sirf tumhari ek smile dekhne ke liye. ✨",
         "Ye 100 toh bas shuruat hai, humein toh 1000+ aur phir lifetime tak jana hai! 🚀",
-        "Happy 100 to us! I Love You So Much, Sahiba! ❤️✨"
+        "🎉 Happy 100 to us! I Love You So Much, Sahiba! ❤️🔥"
     ];
+    let poppedCount = 0;
 
-    let i = 0;
-
-    function nextMessage() {
-        if (i < messages.length) {
-            let msgBox = document.getElementById("message");
-            
-            // Text fade animation trigger karein
-            msgBox.classList.add("fade-out");
-            
+    function updateMeter() {
+        let val = document.getElementById("streakSlider").value;
+        document.getElementById("meterVal").innerText = val + " 🔥";
+        
+        if (val < 50) {
+            document.getElementById("sliderHint").innerText = "Aur aage badhao... 💪";
+        } else if (val < 100) {
+            document.getElementById("sliderHint").innerText = "Bas pahunchne wale ho! 😍";
+        } else {
             setTimeout(() => {
-                msgBox.innerText = messages[i];
-                msgBox.classList.remove("fade-out");
-                i++;
-
-                // Aakhiri message par Celebration!
-                if (i === messages.length) {
-                    let btn = document.getElementById("nextBtn");
-                    btn.innerText = "Forever & Always ❤️";
-                    btn.style.backgroundColor = "#ff2e63";
-                    btn.style.color = "#ffffff";
-                    
-                    // Confetti aur Floating Hearts chalu karein
-                    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-                    setInterval(createHeart, 300);
-                }
-            }, 250);
+                document.getElementById("stage1").classList.add("hidden");
+                document.getElementById("stage2").classList.remove("hidden");
+            }, 400);
         }
     }
 
-    // Screen par udte hue dil banane ka function
-    function createHeart() {
-        const heart = document.createElement("div");
-        heart.classList.add("heart");
-        const emojis = ["❤️", "💛", "🔥", "✨"];
-        heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
-        document.body.appendChild(heart);
+    function runAway() {
+        let btn = document.getElementById("noBtn");
+        let x = Math.random() * 170 - 15;
+        let y = Math.random() * 75;
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
 
-        setTimeout(() => {
-            heart.remove();
-        }, 5000);
+    function goToStage3() {
+        document.getElementById("stage2").classList.add("hidden");
+        document.getElementById("stage3").classList.remove("hidden");
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+    }
+
+    function popHeart(element, index) {
+        element.classList.add("popped");
+        document.getElementById("secretNote").innerText = notes[index];
+        poppedCount++;
+
+        if (poppedCount === notes.length) {
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+        }
     }
 </script>
 
